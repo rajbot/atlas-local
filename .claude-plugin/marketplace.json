@@ -1,0 +1,16 @@
+{
+  "$schema": "https://anthropic.com/claude-code/marketplace.schema.json",
+  "name": "atlas-local",
+  "description": "Atlas, local only: a drill-down map of any codebase that never leaves the machine",
+  "owner": {
+    "name": "rajbot"
+  },
+  "plugins": [
+    {
+      "name": "atlas-local",
+      "description": "See any codebase as nested boxes you open in place. One local HTML file; no uploads, no CDN.",
+      "source": "./",
+      "category": "development"
+    }
+  ]
+}

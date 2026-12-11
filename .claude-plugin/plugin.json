@@ -1,0 +1,11 @@
+{
+  "name": "atlas-local",
+  "description": "Atlas, local only: see a codebase as nested boxes you open in place. One HTML file on disk; nothing is uploaded, published or loaded from a CDN.",
+  "version": "0.4.0-local.1",
+  "author": {
+    "name": "rajbot (fork of Atlas by Robi Moller)"
+  },
+  "license": "MIT",
+  "homepage": "https://github.com/papapitufo/atlas",
+  "repository": "https://github.com/rajbot/atlas-local"
+}

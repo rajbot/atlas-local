@@ -1,0 +1,70 @@
+# Changelog
+
+Atlas follows the `version` in `.claude-plugin/plugin.json`. Claude Code uses it to decide whether there's an
+update, so raise it with every release (see "Releasing" in the README).
+
+## 0.4.0-local.1 - 2026-12-11
+
+A local-only fork of Atlas 0.4.0. Nothing leaves the machine.
+
+- **No publishing.** `/atlas` no longer publishes the page as a Claude artifact. It gives you the path to
+  `.atlas/atlas.html`.
+- **No network in the page.** The layout engine (ELK 0.9.3) is written into the page instead of loading from
+  jsDelivr, Google Fonts are gone (system fonts instead), and a Content-Security-Policy forbids every connection.
+- **One file.** Diffs are written into the page and read when you open one, so they work from `file://`.
+  `diffs.json` and `source.json` are no longer written, and old ones beside the model are removed.
+- **No in-page model calls.** "Ask Claude" inside the page is replaced by "Copy for Claude Code" and, on the diff
+  card, "Copy prompt". No copy of the source is put in the page.
+- Removed the CI workflow, the screenshot recorder and the README images. The plugin is named `atlas-local`.
+
+## 0.4.0 - 2026-12-11
+
+- **Go** (#13, by icholy). Imports resolve through `go.mod` (one or several), and a file links to the files that
+  declare the names it uses (`store.Open` → `store.go`), not the whole package. `testdata/` is skipped.
+- **C/C++** (#10, by brtmax). Arrows come from `#include`, resolved the way the compiler does. Include roots default
+  to the repo root, `include` and `src`; set `"includeRoots"` in the model for anything else.
+- **JS/TS monorepos** (#15, by felipelube). Each file resolves through its nearest `tsconfig.json` (with `extends`
+  and `baseUrl`), imports by a workspace package's name reach that package's source, and `./util.js` reaches
+  `util.ts`. A tsconfig `"@/*"` now wins over the built-in default.
+- **Python** (#14, by felipelube; fixes #11). Every `from … import` line is read (one could swallow the next), and
+  projects in a subfolder with a `src/` layout resolve their own package.
+- **Pi** (#12, by codeslinger). The repo is also a [Pi](https://pi.dev) package: `pi install git:github.com/papapitufo/atlas`,
+  then `/skill:atlas`. Its extension records agent turns with the same hook.
+
+## 0.3.1 - 2026-12-10
+
+- **Short file names for long paths** (#8, by moshethebeadle). File boxes keep their path inside the group, as
+  before, when it's short (up to 4 parts, 32 characters). Longer paths shrink: Java/Kotlin/Apex files show the class
+  name, others their folder + name, and only clashing names reach further up (`rest/ErrorMapper`, `core/…/Startup`).
+  JVM layout folders (`src/main/java`) and a prefix every module shares (`OrderService-`) never count. A lone
+  generic name keeps its folder (`billing/page`, `db/index`). The full path is still in the tooltip.
+- File boxes size to their real text width (up to ~38 characters), and longer names lose their middle, not their
+  end (#8).
+- Java/Kotlin/Apex files in one group share one naming style: if one shrinks to its class name, they all do.
+- **Fix:** a name or summary containing `` $` ``, `$'`, `$&` or `$$` no longer breaks the page (#6, by vpatel85).
+- **Fix:** extensions Atlas has no import reader for (Go, C#, Ruby…) no longer crash the build. Their files are
+  placed, counted and in the history, just without arrows (#9, by dh1011; fixes #2).
+
+## 0.3.0 - 2026-12-10
+
+- **Ask Claude reads the code.** Answers no longer stop at "I only have the map". The page sends Claude the code under
+  the box you ask about, within limits: about 60 KB per question. A file comes with the files it talks to. A group
+  comes in full when it fits. Big areas come as outlines of their most connected files.
+- **Limits.** Files over 100 KB go as outlines only, and `source.json` stops at 3 MB (`--source-kb N`).
+  Secret-looking values (API keys, tokens, passwords, private keys) are masked, in diffs too.
+- **Off switch.** `--no-source`, or `"source": false` in the model, leaves the code out of a map you want to share.
+
+## 0.2.0 - 2026-12-08
+
+- **Claude row.** The plugin's hook records what each Claude turn changes. Turns show on a purple row above the
+  commits, labelled with your prompt, and the page rebuilds itself after each turn. Prompts stay in `.git/atlas/`.
+- **Colour themes.** Auto, Light, Dark, Pastel, Blueprint and Neon. Pick one in the toolbar or press `T`. A
+  model can set a default with `"theme"`.
+- **Mouse zoom.** The wheel zooms on a mouse, and a trackpad still pans. Also new: `+`/`−` buttons and the
+  `+`, `−` and `0` keys.
+- The timeline's Now button no longer hides behind the toolbar.
+
+## 0.1.0 - 2026-12-07
+
+First public version: nested boxes you open in place, arrows and gateways, database tables, Ask Claude, and a
+commit timeline with diffs.
